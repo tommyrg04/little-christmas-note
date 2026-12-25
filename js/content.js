@@ -67,14 +67,14 @@ window.NOTE = {
         date: "Navidad 2026",
         greeting: "¡Feliz Navidad!",
         paragraphs: [
-          "Si te estoy enviando esto, es porque eres una personita que forma parte de mi vida y quería aprovechar esta fecha para recordarte lo mucho que aprecio tu amistad.",
-          "Gracias por los momentos compartidos, por las conversaciones, las risas, las ocurrencias y hasta por esos pequeños momentos que quizás parecen insignificantes, pero que terminan convirtiéndose en recuerdos bonitos.",
-          "No sé qué nos traerá el próximo año, pero de corazón espero que te encuentre con mucha salud, tranquilidad, nuevas oportunidades, sueños cumplidos y muchísimas razones para sonreír.",
-          "Espero que nunca te falten personas que te quieran bonito, motivos para seguir adelante y momentos que te hagan sentir que la vida también está llena de cosas maravillosas.",
-          "Gracias por estar, por ser parte de mi vida y por hacerla un poquito más especial.",
-          "Disfruta muchísimo esta Navidad. Te deseo todo lo bonito que mereces."
+          "Quería aprovechar esta fecha para desearte una muy feliz Navidad y decirte que aprecio mucho tu amistad.",
+          "Espero que estos días los disfrutes al máximo, que compartas con tu familia y con la gente que quieres, que comas rico y que descanses, que te lo mereces.",
+          "Gracias por las conversaciones, las risas y las ocurrencias de este año. Son de esas cosas que parecen pequeñas, pero que al final terminan siendo buenos recuerdos.",
+          "Que el 2027 te traiga salud, tranquilidad, nuevas oportunidades y muchas razones para sonreír.",
+          "Y ojalá que en lo que queda de este año y durante todo el próximo sigamos conservando esta amistad.",
+          "¡Disfruta muchísimo estas fiestas!"
         ],
-        closing: "Con muchísimo cariño,",
+        closing: "Con cariño,",
         signature: "Tommisan ♡"
       },
       final: {
@@ -113,12 +113,12 @@ window.NOTE = {
         date: "Navidad 2026",
         greeting: "¡Feliz Navidad!",
         paragraphs: [
-          "Si te llegó esto, es porque eres de la gente que cuenta. No soy mucho de andar diciendo estas cosas, pero la Navidad es la excusa perfecta: gracias por tu amistad.",
-          "Gracias por las risas, las conversaciones, las ocurrencias y por esos momentos que en el día a día parecen poca cosa, pero que con el tiempo terminan siendo de los mejores recuerdos.",
-          "No sé qué traerá el próximo año, pero espero que te llegue con salud, tranquilidad, buenas oportunidades y metas cumplidas.",
-          "Que no te falte gente buena alrededor, motivos para seguir adelante y momentos que te recuerden que la vida también tiene sus cosas buenas.",
-          "Gracias por estar. Se valora más de lo que lo digo.",
-          "Disfruta mucho estas fiestas, que te lo mereces."
+          "Quería aprovechar la fecha para desearte una feliz Navidad. No soy mucho de andar diciendo estas cosas, pero la Navidad es la excusa perfecta: gracias por tu amistad.",
+          "Espero que la pases bien con tu familia y tu gente, que comas bastante y que descanses, que te lo has ganado.",
+          "Gracias por las risas, las conversaciones y las ocurrencias de este año. Al final, de eso se hacen los buenos recuerdos.",
+          "Que el 2027 te llegue con salud, tranquilidad, buenas oportunidades y metas cumplidas.",
+          "Y que sigamos así, lo que queda de este año y todo el próximo.",
+          "¡Disfruta mucho estas fiestas!"
         ],
         closing: "Un abrazo,",
         signature: "Tommisan"

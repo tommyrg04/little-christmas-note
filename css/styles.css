@@ -3,14 +3,7 @@
   font-family: "Fraunces";
   src: url("../assets/fonts/fraunces-italic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 300 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fraunces";
-  src: url("../assets/fonts/fraunces.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 600;
+  font-weight: 400 500;
   font-display: swap;
 }
 @font-face {
@@ -22,7 +15,7 @@
 @font-face {
   font-family: "Nunito Sans";
   src: url("../assets/fonts/nunito-sans.woff2") format("woff2");
-  font-weight: 400 700;
+  font-weight: 600 700;
   font-display: swap;
 }
 
@@ -950,7 +943,7 @@ body[data-stage="party"] .snow { opacity: 1; }
   left: var(--x);
   width: var(--s);
   animation: fall var(--d) linear var(--delay) infinite;
-  filter: drop-shadow(0 4px 6px rgba(5, 10, 30, .3));
+  will-change: transform;
 }
 .drop img { width: 100%; animation: spin var(--spin) linear infinite; }
 @keyframes fall {
@@ -1034,6 +1027,7 @@ body[data-stage="party"] .snow { opacity: 1; }
   transform-origin: 50% 100%;
   animation: dance var(--dd, 1.1s) ease-in-out infinite alternate;
   animation-delay: var(--dl, 0s);
+  will-change: transform;
   filter: drop-shadow(0 10px 14px rgba(5, 10, 30, .45));
 }
 @keyframes dance {
@@ -1094,6 +1088,24 @@ body[data-stage="party"] .snow { opacity: 1; }
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.3rem;
+}
+
+/* ───────────────────────── Navegadores viejos (iOS < 15, Android viejo) ───────────────────────── */
+@supports not (aspect-ratio: 1 / 1) {
+  .backdrop__video { width: 100%; left: 0; transform: none; }
+  body[data-stage="envelope"] .backdrop__video,
+  body[data-stage="party"] .backdrop__video { transform: scale(1.04); }
+  .envelope { height: calc(var(--w) / 1.5); }
+  .spot { height: min(66vw, 250px); }
+  .stamp { height: calc(var(--w) * .244); }
+  .lights, .party__lights { height: 60px; }
+}
+@supports not (inset: 0) {
+  .backdrop, .backdrop__shade, .backdrop__shade::after, .snow, .sparkles, .party,
+  .party__rain, .envelope__back, .envelope__pocket, .envelope__pocket::before,
+  .envelope__pocket::after, .envelope__flap span, .ticket::before {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
 }
 
 /* ───────────────────────── Pantallas más grandes ───────────────────────── */

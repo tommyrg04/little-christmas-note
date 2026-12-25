@@ -73,11 +73,24 @@ python3 -m http.server 8000
 
 ## Publicar (GitHub Pages)
 
-1. Sube los cambios a la rama `main`.
-2. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-3. En 1–2 minutos queda en `https://<tu-usuario>.github.io/<repo>/`.
+El sitio se publica desde la rama `gh-pages`. Después de cambiar algo:
 
-Cada cambio que subas a `main` se publica solo.
+```bash
+git add -A
+git commit -m "cambios"
+git push origin main main:gh-pages
+```
+
+En 1–2 minutos se actualiza en https://tommyrg04.github.io/little-christmas-note/
+
+(Si prefieres publicar desde `main`: Settings → Pages → Branch: `main` / `(root)` → Save, y desde ahí basta con `git push`.)
+
+## Rendimiento y compatibilidad
+
+- La primera pantalla solo necesita ~250 KB más el video (≈550 KB, que se va cargando mientras se ve).
+- Las ilustraciones del resto se descargan en segundo plano; la música, solo si se activa.
+- Tipografías recortadas a los caracteres del español.
+- Funciona en iPhone (iOS 14+), Android (Chrome, Samsung Internet), navegadores de WhatsApp e Instagram y computadora. Respeta "reducir movimiento".
 
 ## Créditos
 

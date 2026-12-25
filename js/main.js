@@ -37,11 +37,22 @@
     if (typeof value === "string") setRich(el, value);
   });
 
-  const images = { ...NOTE.images, videoBlur: NOTE.video.blur };
-  $$("[data-img]").forEach((img) => {
-    const src = images[img.dataset.img];
-    if (src) img.src = src;
-  });
+  // El fondo borroso se carga ya; el resto de ilustraciones, cuando el navegador
+  // está libre (la primera pantalla solo necesita el video), o al tocar "abrir".
+  const images = Object.assign({}, NOTE.images, { videoBlur: NOTE.video.blur });
+  let imagesLoaded = false;
+  function loadImages() {
+    if (imagesLoaded) return;
+    imagesLoaded = true;
+    $$("[data-img]").forEach((img) => {
+      const src = images[img.dataset.img];
+      if (src && !img.getAttribute("src")) { img.decoding = "async"; img.src = src; }
+    });
+  }
+  $$('[data-img="videoBlur"]').forEach((img) => (img.src = images.videoBlur));
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
+  if (document.readyState === "complete") idle(loadImages);
+  else window.addEventListener("load", () => idle(loadImages), { once: true });
   $$("[data-author]").forEach((el) => (el.textContent = NOTE.author));
 
   // Párrafos de la carta + ilustraciones intercaladas
@@ -202,6 +213,7 @@
 
   $('[data-action="open-gift"]').addEventListener("click", async (e) => {
     e.currentTarget.disabled = true;
+    loadImages();
     if (!musicBtn.hidden && soundCheckbox.checked) setMusic(true);
     else if (!musicBtn.hidden) userMuted = true;
     setStage("envelope");

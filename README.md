@@ -6,8 +6,8 @@ Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de build
 
 ## Enlaces
 
-- Versión principal: `https://<tu-usuario>.github.io/<repo>/`
-- Versión 2, más directa y menos cursi: `https://<tu-usuario>.github.io/<repo>/?v=2`
+- Versión principal: `https://tommyrg04.github.io/little-christmas-note/`
+- Versión 2, más directa y menos cursi: `https://tommyrg04.github.io/little-christmas-note/?v=2`
 
 Ambas usan la misma página; solo cambia el texto.
 

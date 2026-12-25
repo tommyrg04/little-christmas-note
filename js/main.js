@@ -68,7 +68,30 @@
     paragraphsBox.append(p);
   });
 
-  if (!content.coupon || !content.coupon.enabled) $("[data-coupon]").hidden = true;
+  if (!content.finale || !content.finale.enabled) $("[data-finale-wrap]").hidden = true;
+
+  // Título de la fiesta letra por letra
+  (function splitPartyTitle() {
+    const el = $(".party__title");
+    const text = content.finale ? content.finale.title : "";
+    el.textContent = "";
+    el.setAttribute("aria-label", text);
+    let i = 0;
+    text.split(" ").forEach((word, w) => {
+      if (w > 0) el.append(document.createTextNode(" "));
+      const wordEl = document.createElement("span");
+      wordEl.className = "word";
+      [...word].forEach((ch) => {
+        const span = document.createElement("span");
+        span.className = "ch";
+        span.setAttribute("aria-hidden", "true");
+        span.style.setProperty("--i", i++);
+        span.textContent = ch;
+        wordEl.append(span);
+      });
+      el.append(wordEl);
+    });
+  })();
 
   /* ───────────── Video de fondo ───────────── */
 
@@ -89,6 +112,7 @@
   const soundCheckbox = $("[data-sound-choice]");
   let audio = null;
   let musicOn = false;
+  let userMuted = false; // la persona decidió no tener música: se respeta
   let pausedByVisibility = false;
 
   function getAudio() {
@@ -113,14 +137,14 @@
     requestAnimationFrame(step);
   }
 
-  function setMusic(on) {
+  function setMusic(on, targetVolume) {
     musicOn = on;
     musicBtn.setAttribute("aria-pressed", String(on));
     musicBtn.setAttribute("aria-label", on ? "Pausar música" : "Activar música");
     const a = getAudio();
     if (on) {
       try { a.volume = 0; } catch (_) {}
-      a.play().then(() => fadeTo(NOTE.music.volume, 1600)).catch(() => {
+      a.play().then(() => fadeTo(targetVolume || NOTE.music.volume, 1600)).catch(() => {
         musicOn = false;
         musicBtn.setAttribute("aria-pressed", "false");
       });
@@ -140,7 +164,10 @@
       .catch(() => {});
   }
 
-  musicBtn.addEventListener("click", () => setMusic(!musicOn));
+  musicBtn.addEventListener("click", () => {
+    userMuted = musicOn;
+    setMusic(!musicOn);
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (!audio) return;
@@ -176,6 +203,7 @@
   $('[data-action="open-gift"]').addEventListener("click", async (e) => {
     e.currentTarget.disabled = true;
     if (!musicBtn.hidden && soundCheckbox.checked) setMusic(true);
+    else if (!musicBtn.hidden) userMuted = true;
     setStage("envelope");
     startSnow();
     await swapScene(intro, envelopeScene);
@@ -239,24 +267,10 @@
   });
   art.addEventListener("animationend", () => art.classList.remove("is-hopping"));
 
-  const couponCard = $('[data-action="coupon"]');
-  let couponOpened = false;
-  couponCard.addEventListener("click", () => {
-    const open = couponCard.getAttribute("aria-expanded") !== "true";
-    couponCard.setAttribute("aria-expanded", String(open));
-    if (open && !couponOpened) {
-      couponOpened = true;
-      setTimeout(() => burstFrom(couponCard, 16, 150), 450);
-    }
-  });
-
   // Luces navideñas sobre el cable
-  (function hangLights() {
-    const svg = $(".lights");
-    const wire = $(".lights__wire");
+  function hangLights(svg, wire, count) {
     const colors = ["#E9A1A1", "#D9B979", "#A8B8A0", "#C95757", "#FFF9F0"];
     const len = wire.getTotalLength();
-    const count = 11;
     const ns = "http://www.w3.org/2000/svg";
     for (let i = 0; i < count; i++) {
       const pt = wire.getPointAtLength(((i + 0.5) / count) * len);
@@ -272,7 +286,108 @@
         `<ellipse cx="-1" cy="7.5" rx="1" ry="1.6" fill="#fff" opacity=".55"/>`;
       svg.append(g);
     }
-  })();
+  }
+  hangLights($(".lights"), $(".lights__wire"), 11);
+  hangLights($(".party__lights"), $(".party__wire"), 13);
+
+  /* ───────────── La sorpresa: fiesta navideña ───────────── */
+
+  const party = $(".party");
+  const partyStage = $(".party__stage");
+  const partyRain = $(".party__rain");
+  let partyTimer = null;
+  let partyBuilt = false;
+  let chimeAudio = null;
+
+  function buildParty() {
+    if (partyBuilt) return;
+    partyBuilt = true;
+    const chorus = NOTE.images.chorus || [];
+    const mid = Math.floor(chorus.length / 2);
+    chorus.forEach((src, i) => {
+      const d = document.createElement("div");
+      d.className = "chorus" + (i === mid ? " chorus--center" : "");
+      d.style.setProperty("--i", Math.abs(i - mid));
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = src;
+      img.style.setProperty("--dd", `${(0.9 + Math.random() * 0.5).toFixed(2)}s`);
+      img.style.setProperty("--dl", `${(-Math.random()).toFixed(2)}s`);
+      d.append(img);
+      partyStage.append(d);
+    });
+    const rain = NOTE.images.rain || [];
+    if (!reduceMotion && rain.length) {
+      const count = Math.round(Math.min(22, Math.max(12, window.innerWidth / 26)));
+      for (let i = 0; i < count; i++) {
+        const drop = document.createElement("div");
+        drop.className = "drop";
+        drop.style.setProperty("--x", `${Math.random() * 96}%`);
+        drop.style.setProperty("--s", `${22 + Math.random() * 22}px`);
+        drop.style.setProperty("--d", `${5 + Math.random() * 5}s`);
+        drop.style.setProperty("--delay", `${(-Math.random() * 9).toFixed(2)}s`);
+        drop.style.setProperty("--drift", `${(Math.random() * 80 - 40).toFixed(0)}px`);
+        drop.style.setProperty("--spin", `${(3 + Math.random() * 5).toFixed(1)}s`);
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = rain[i % rain.length];
+        drop.append(img);
+        partyRain.append(drop);
+      }
+    }
+  }
+
+  function burstAt(x, y, count, spread) {
+    const fake = { getBoundingClientRect: () => ({ left: x, top: y, width: 0, height: 0 }) };
+    burstFrom(fake, count, spread);
+  }
+
+  async function openParty() {
+    buildParty();
+    party.hidden = false;
+    setStage("party");
+    tryPlay();
+    setSnowBoost(2.6);
+    void party.offsetWidth;
+    party.classList.add("is-on");
+    $(".party__close").focus({ preventScroll: true });
+
+    // Sonido: campanita + música más alta (si la persona no la apagó)
+    if (!userMuted && !musicBtn.hidden) {
+      if (NOTE.music.chime) {
+        chimeAudio = chimeAudio || new Audio(NOTE.music.chime);
+        chimeAudio.currentTime = 0;
+        chimeAudio.play().catch(() => {});
+      }
+      if (!musicOn) setMusic(true, 1);
+      else fadeTo(1, 1200);
+    }
+
+    if (reduceMotion) return;
+    setTimeout(() => burstAt(window.innerWidth / 2, window.innerHeight * 0.3, 26, 200), 700);
+    partyTimer = setInterval(() => {
+      if (document.hidden) return;
+      burstAt(window.innerWidth * (0.12 + Math.random() * 0.76), window.innerHeight * (0.12 + Math.random() * 0.4), 12, 110);
+    }, 1300);
+  }
+
+  async function closeParty() {
+    clearInterval(partyTimer);
+    party.classList.remove("is-on");
+    setStage("letter");
+    setSnowBoost(1);
+    if (musicOn) fadeTo(NOTE.music.volume, 900);
+    await wait(700);
+    party.hidden = true;
+    video.pause();
+    $('[data-action="finale"]').focus({ preventScroll: true });
+  }
+
+  $('[data-action="finale"]').addEventListener("click", openParty);
+  $('[data-action="close-finale"]').addEventListener("click", closeParty);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !party.hidden) closeParty();
+  });
 
   /* ───────────── Estrellitas ───────────── */
 
@@ -330,6 +445,14 @@
   let flakes = [];
   let snowRunning = false;
   let w = 0, h = 0, dpr = 1;
+  let boost = 1;
+
+  function setSnowBoost(level) {
+    boost = level;
+    if (reduceMotion) return;
+    if (!snowRunning) startSnow();
+    else resize();
+  }
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -338,7 +461,7 @@
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = Math.round(Math.min(70, Math.max(28, w / 9)));
+    const target = Math.round(Math.min(70, Math.max(28, w / 9)) * boost);
     while (flakes.length < target) flakes.push(makeFlake(true));
     flakes.length = target;
   }
@@ -363,7 +486,7 @@
       ctx.fillStyle = "#fff";
       for (const f of flakes) {
         f.phase += 0.012;
-        f.y += f.vy;
+        f.y += f.vy * (boost > 1 ? 1.35 : 1);
         f.x += Math.sin(f.phase) * f.sway * 0.4;
         if (f.y > h + 6) Object.assign(f, makeFlake(false));
         ctx.globalAlpha = f.a;

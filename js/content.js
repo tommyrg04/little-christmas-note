@@ -33,7 +33,20 @@ window.NOTE = {
     sticker: "assets/img/gingerbread.webp",           // pegatina de la carta
     signature: "assets/img/snoopy-sign.webp",         // junto a la firma
     final: "assets/img/snoopy-woodstock-cookie.webp", // Snoopy + Woodstock al final
-    coupon: "assets/img/snoopy-coffee.webp"           // el vale sorpresa
+
+    // Los que salen a bailar en la sorpresa final (de izquierda a derecha)
+    chorus: [
+      "assets/img/snoopy-tree.webp",
+      "assets/img/snoopy-snowman.webp",
+      "assets/img/snoopy-woodstock-cookie.webp",
+      "assets/img/snoopy-sign.webp",
+      "assets/img/snoopy-coffee.webp"
+    ],
+    // Lo que cae del cielo en la sorpresa final
+    rain: [
+      "assets/img/gingerbread.webp",
+      "assets/img/felt-star.webp"
+    ]
   },
 
   /* Música opcional: pon tu archivo en assets/audio/musica.mp3.
@@ -44,7 +57,8 @@ window.NOTE = {
   music: {
     src: "assets/audio/musica.mp3",
     volume: 0.45,
-    startOnOpen: true
+    startOnOpen: true,
+    chime: "assets/audio/magia.mp3"   // campanita al abrir la sorpresa final
   },
 
   variants: {
@@ -68,7 +82,7 @@ window.NOTE = {
         greeting: "¡Feliz Navidad!",
         paragraphs: [
           "Quería aprovechar esta fecha para desearte una muy feliz Navidad y decirte que aprecio mucho tu amistad.",
-          "Espero que estos días los disfrutes al máximo, que compartas con tu familia y con la gente que quieres, que comas rico y que descanses, que te lo mereces.",
+          "Espero que la pases bien con tu familia y tu gente, que comas bastante y que descanses, que te lo mereces.",
           "Gracias por las conversaciones, las risas y las ocurrencias de este año. Son de esas cosas que parecen pequeñas, pero que al final terminan siendo buenos recuerdos.",
           "Que el 2027 te traiga salud, tranquilidad, nuevas oportunidades y muchas razones para sonreír.",
           "Y ojalá que en lo que queda de este año y durante todo el próximo sigamos conservando esta amistad.",
@@ -79,18 +93,20 @@ window.NOTE = {
       },
       final: {
         kicker: "Y recuerda…",
-        message: "Me alegra que existas y que nuestros caminos se hayan cruzado. ♡",
-        wish: "¡Que tengas una Navidad preciosa!",
+        message: "Qué bueno que nuestros caminos se cruzaron. Aquí estoy para lo que necesites.",
+        wish: "¡Que pases una Navidad increíble!",
         reread: "volver a leer"
       },
-      /* El detalle sorpresa del final. Pon enabled: false para quitarlo. */
-      coupon: {
+      /* La sorpresa final: al tocarla aparece una fiesta navideña en pantalla
+         completa (nieve, los Snoopys bailando, música más alta).
+         Pon enabled: false para quitarla. */
+      finale: {
         enabled: true,
         teaser: "una última cosita…",
         tap: "toca para descubrirla",
-        title: "vale por",
-        body: "un café y una buena conversación",
-        note: "canjeable cuando quieras en 2027"
+        title: "¡Feliz Navidad!",
+        subtitle: "y un 2027 lleno de cosas buenas",
+        close: "volver"
       }
     },
 
@@ -126,16 +142,16 @@ window.NOTE = {
       final: {
         kicker: "Y recuerda…",
         message: "Qué bueno que nuestros caminos se cruzaron. Cuenta conmigo para lo que sea.",
-        wish: "¡Feliz Navidad, y que el 2027 venga con todo!",
+        wish: "¡Que tengas unas fiestas tremendas!",
         reread: "volver a leer"
       },
-      coupon: {
+      finale: {
         enabled: true,
         teaser: "una última cosa…",
         tap: "toca para verla",
-        title: "vale por",
-        body: "una salida a comer",
-        note: "la próxima invito yo · válido en 2027"
+        title: "¡Feliz Navidad!",
+        subtitle: "y que el 2027 venga con todo",
+        close: "volver"
       }
     }
   }

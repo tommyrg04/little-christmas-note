@@ -1,6 +1,6 @@
 # A Little Christmas Note 🎄
 
-Una pequeña sorpresa navideña para mis amigos: un video de Snoopy de entrada, un sobre que se abre, una carta escrita a mano y un detalle sorpresa al final.
+Una pequeña sorpresa navideña para mis amigos: un video de Snoopy de entrada, un sobre que se abre, una carta escrita a mano y, al final, una fiesta navideña sorpresa (nieve, los Snoopys bailando y la música más alta).
 
 Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de build), pensado primero para móvil.
 
@@ -20,7 +20,7 @@ js/content.js           ← TEXTOS, IMÁGENES Y MÚSICA (lo único que normalmen
 js/main.js              animaciones e interacción
 assets/img/             ilustraciones (WebP con fondo transparente)
 assets/video/           video de fondo, portada y fondo borroso
-assets/audio/musica.mp3 música (cajita musical de "Noche de Paz", dominio público)
+assets/audio/           música (cajita musical de "Noche de Paz", dominio público) y campanita
 assets/fonts/           tipografías auto-alojadas (Fraunces, Caveat, Nunito Sans · licencia OFL)
 raw/                    imágenes originales, por si hay que volver a procesarlas
 tools/                  scripts para preparar imágenes, video y música
@@ -28,9 +28,10 @@ tools/                  scripts para preparar imágenes, video y música
 
 ## Cambiar textos
 
-Abre `js/content.js`. Cada versión (`default` y `"2"`) tiene sus textos: entrada, sobre, carta, final y el vale sorpresa. El símbolo ♡ se pinta solo en rojo.
+Abre `js/content.js`. Cada versión (`default` y `"2"`) tiene sus textos: entrada, sobre, carta, final y la sorpresa. El símbolo ♡ se pinta solo en rojo.
 
-- Para quitar el vale sorpresa: `coupon: { enabled: false, ... }`
+- Para quitar la sorpresa final: `finale: { enabled: false, ... }`
+- Los Snoopys que bailan y lo que cae del cielo están en `images.chorus` e `images.rain`.
 - Para crear otra versión: copia el bloque `"2"`, ponle otro nombre (por ejemplo `"3"`) y ábrela con `?v=3`.
 
 ## Cambiar ilustraciones
@@ -59,7 +60,8 @@ Le quita el audio, lo comprime y genera `poster.jpg` y `blur.jpg`. Necesita `ffm
 - Suena **solo** si la persona toca "abrir" con la casilla "con música" marcada, o si toca el botón ♪. Nunca arranca sola.
 - Para usar otra canción, reemplaza `assets/audio/musica.mp3`. Ojo: si subes una canción con derechos de autor a un repositorio público, GitHub la puede retirar.
 - Para que la casilla aparezca desmarcada, pon `startOnOpen: false` en `js/content.js`.
-- Para volver a generar la cajita musical: `python3 tools/make_music.py`.
+- En la sorpresa final la música sube y suena una campanita (`assets/audio/magia.mp3`), salvo que la persona haya apagado el sonido.
+- Para volver a generar la cajita musical: `python3 tools/make_music.py` (y la campanita: `python3 tools/make_chime.py`).
 
 ## Ver en local
 

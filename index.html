@@ -134,20 +134,10 @@
 
         <p class="final__wish reveal" data-text="final.wish"></p>
 
-        <div class="coupon reveal" data-coupon>
-          <button class="coupon__card" type="button" aria-expanded="false" data-action="coupon">
-            <span class="coupon__face coupon__front">
-              <span class="coupon__teaser" data-text="coupon.teaser"></span>
-              <span class="coupon__tap" data-text="coupon.tap"></span>
-            </span>
-            <span class="coupon__face coupon__back" aria-live="polite">
-              <img class="coupon__img" data-img="coupon" alt="" width="440" height="499" loading="lazy">
-              <span class="coupon__text">
-                <span class="coupon__title" data-text="coupon.title"></span>
-                <span class="coupon__body" data-text="coupon.body"></span>
-                <span class="coupon__note" data-text="coupon.note"></span>
-              </span>
-            </span>
+        <div class="ticket-wrap reveal" data-finale-wrap>
+          <button class="ticket" type="button" data-action="finale" aria-haspopup="dialog">
+            <span class="ticket__teaser" data-text="finale.teaser"></span>
+            <span class="ticket__tap" data-text="finale.tap"></span>
           </button>
         </div>
 
@@ -160,6 +150,24 @@
       </div>
     </section>
   </main>
+
+  <!-- 5 · LA SORPRESA: fiesta navideña en pantalla completa -->
+  <div class="party" role="dialog" aria-modal="true" aria-labelledby="party-title" hidden>
+    <img class="party__garland" data-img="envelopeGarland" alt="" width="750" height="218">
+    <svg class="party__lights" viewBox="0 0 360 60" aria-hidden="true">
+      <path class="party__wire" d="M0 4 Q90 44 180 20 T360 4" fill="none"/>
+    </svg>
+    <div class="party__rain" aria-hidden="true"></div>
+    <div class="party__message">
+      <p class="party__title" id="party-title" data-text="finale.title"></p>
+      <p class="party__subtitle" data-text="finale.subtitle"></p>
+    </div>
+    <div class="party__stage" aria-hidden="true"></div>
+    <button class="party__close" type="button" data-action="close-finale">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-text="finale.close"></span>
+    </button>
+  </div>
 
   <noscript><p class="noscript">Activa JavaScript para abrir tu regalito ♡</p></noscript>
 

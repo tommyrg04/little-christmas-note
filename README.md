@@ -8,7 +8,7 @@ Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de build
 
 - Versión principal: `https://tommyrg04.github.io/little-christmas-note/`
 - Versión 2, más directa y menos cursi: `https://tommyrg04.github.io/little-christmas-note/?v=2`
-- Versión para la familia: `https://tommyrg04.github.io/little-christmas-note/?v=familia`
+- Versión para la familia: `https://tommyrg04.github.io/little-christmas-note/familia/` (equivale a `?v=familia`)
 
 Todas usan la misma página; solo cambia el texto.
 
@@ -83,6 +83,8 @@ git push origin main main:gh-pages
 ```
 
 En 1–2 minutos se actualiza en https://tommyrg04.github.io/little-christmas-note/
+
+**Importante:** cada vez que cambies textos o estilos, sube el número `?b=...` de las tres líneas de `css/styles.css`, `js/content.js` y `js/main.js` en `index.html` (por ejemplo de `20261225b` a `20261225c`). Si no, los teléfonos que ya abrieron la página pueden seguir viendo la versión vieja durante unos minutos.
 
 (Si prefieres publicar desde `main`: Settings → Pages → Branch: `main` / `(root)` → Save, y desde ahí basta con `git push`.)
 

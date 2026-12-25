@@ -8,8 +8,9 @@ Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de build
 
 - Versión principal: `https://tommyrg04.github.io/little-christmas-note/`
 - Versión 2, más directa y menos cursi: `https://tommyrg04.github.io/little-christmas-note/?v=2`
+- Versión para la familia: `https://tommyrg04.github.io/little-christmas-note/?v=familia`
 
-Ambas usan la misma página; solo cambia el texto.
+Todas usan la misma página; solo cambia el texto.
 
 ## Estructura
 

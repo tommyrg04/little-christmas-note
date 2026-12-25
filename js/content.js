@@ -7,6 +7,7 @@
  *  Versiones (mismo enlace, distinto mensaje):
  *    https://TU-SITIO/          → versión "default"
  *    https://TU-SITIO/?v=2      → versión "2" (más directa, menos cursi)
+ *    https://TU-SITIO/?v=familia → versión para la familia
  * ─────────────────────────────────────────────────────────────
  */
 window.NOTE = {
@@ -151,6 +152,51 @@ window.NOTE = {
         tap: "toca para verla",
         title: "¡Feliz Navidad!",
         subtitle: "y que el 2027 venga con todo",
+        close: "volver"
+      }
+    },
+
+    /* ── Versión familia: para mamá, papá, hermanas y demás (?v=familia) ── */
+    familia: {
+      intro: {
+        kicker: "navidad 2026",
+        title: "tengo un regalito para ti ♡",
+        subtitle: "Un poquito de Navidad, con todo mi cariño.",
+        button: "abrir mi regalito ♡",
+        withMusic: "con música"
+      },
+      envelope: {
+        to: "para: mi familia ♡",
+        from: "de: Tommisan",
+        postmark: "navidad · 2026",
+        hint: "toca la estrellita para abrir"
+      },
+      letter: {
+        date: "Navidad 2026",
+        greeting: "¡Feliz Navidad!",
+        paragraphs: [
+          "Quería aprovechar esta fecha para decirte algo que no digo tan seguido como debería: gracias por ser mi familia.",
+          "Gracias por el apoyo, por la paciencia y por estar en los momentos buenos y también en los no tan buenos. Por las comidas juntos, las risas en la mesa y hasta por los regaños, que al final también eran por mi bien.",
+          "Sé que no siempre lo demuestro, pero mucho de lo que soy y de lo que voy logrando se lo debo a ustedes.",
+          "Espero que esta Navidad la disfrutemos juntos, que comamos rico, que nos riamos mucho y que la casa se llene de buenos momentos.",
+          "Que el 2027 nos traiga salud, unión, tranquilidad y muchas razones para seguir celebrando juntos.",
+          "Los quiero mucho."
+        ],
+        closing: "Con todo mi cariño,",
+        signature: "Tommisan ♡"
+      },
+      final: {
+        kicker: "Y recuerda…",
+        message: "Aquí estoy siempre, como ustedes siempre han estado para mí. ♡",
+        wish: "¡Feliz Navidad, familia!",
+        reread: "volver a leer"
+      },
+      finale: {
+        enabled: true,
+        teaser: "una última cosita…",
+        tap: "toca para descubrirla",
+        title: "¡Feliz Navidad!",
+        subtitle: "los quiero mucho ♡",
         close: "volver"
       }
     }

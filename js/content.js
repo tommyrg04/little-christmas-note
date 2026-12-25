@@ -49,14 +49,14 @@ window.NOTE = {
     ]
   },
 
-  /* Música opcional: pon tu archivo en assets/audio/musica.mp3.
+  /* Música: Last Christmas (Wham!). Respaldo sin derechos: noche-de-paz.mp3.
      Si el archivo no existe, el botón de música no aparece.
      Nunca suena sola: arranca solo cuando la persona toca "abrir"
      con la casilla "con música" marcada, o con el botón ♪.
      startOnOpen: false → la casilla aparece desmarcada. */
   music: {
-    src: "assets/audio/musica.mp3",
-    volume: 0.45,
+    src: "assets/audio/last-christmas.mp3",   // otra opción: "assets/audio/noche-de-paz.mp3"
+    volume: 0.5,
     startOnOpen: true,
     chime: "assets/audio/magia.mp3"   // campanita al abrir la sorpresa final
   },

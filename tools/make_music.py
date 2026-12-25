@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Genera una cajita musical de "Noche de Paz" (Franz Gruber, 1818 — dominio público).
-Salida: assets/audio/musica.mp3  (necesita numpy y ffmpeg)
+Salida: assets/audio/noche-de-paz.mp3  (necesita numpy y ffmpeg)
 
 Uso: python3 tools/make_music.py
 """
@@ -114,9 +114,9 @@ def main():
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav_path, "-c:a", "libmp3lame",
-                    "-b:a", "96k", "assets/audio/musica.mp3"], check=True)
+                    "-b:a", "96k", "assets/audio/noche-de-paz.mp3"], check=True)
     subprocess.run(["rm", wav_path], check=True)
-    print("assets/audio/musica.mp3 listo,", round(len(song) / SR), "segundos")
+    print("assets/audio/noche-de-paz.mp3 listo,", round(len(song) / SR), "segundos")
 
 
 if __name__ == "__main__":

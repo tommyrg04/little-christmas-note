@@ -20,7 +20,7 @@ js/content.js           ← TEXTOS, IMÁGENES Y MÚSICA (lo único que normalmen
 js/main.js              animaciones e interacción
 assets/img/             ilustraciones (WebP con fondo transparente)
 assets/video/           video de fondo, portada y fondo borroso
-assets/audio/           música (cajita musical de "Noche de Paz", dominio público) y campanita
+assets/audio/           música: Last Christmas, respaldo "Noche de Paz" (dominio público) y campanita
 assets/fonts/           tipografías auto-alojadas (Fraunces, Caveat, Nunito Sans · licencia OFL)
 raw/                    imágenes originales, por si hay que volver a procesarlas
 tools/                  scripts para preparar imágenes, video y música
@@ -58,7 +58,8 @@ Le quita el audio, lo comprime y genera `poster.jpg` y `blur.jpg`. Necesita `ffm
 ## Música
 
 - Suena **solo** si la persona toca "abrir" con la casilla "con música" marcada, o si toca el botón ♪. Nunca arranca sola.
-- Para usar otra canción, reemplaza `assets/audio/musica.mp3`. Ojo: si subes una canción con derechos de autor a un repositorio público, GitHub la puede retirar.
+- Ahora suena **Last Christmas** (`assets/audio/last-christmas.mp3`). Tiene derechos de autor: si GitHub la retira, cambia en `js/content.js` → `music.src` a `"assets/audio/noche-de-paz.mp3"` (cajita musical de dominio público).
+- Para usar otra canción, pon el archivo en `assets/audio/` y cambia `music.src`.
 - Para que la casilla aparezca desmarcada, pon `startOnOpen: false` en `js/content.js`.
 - En la sorpresa final la música sube y suena una campanita (`assets/audio/magia.mp3`), salvo que la persona haya apagado el sonido.
 - Para volver a generar la cajita musical: `python3 tools/make_music.py` (y la campanita: `python3 tools/make_chime.py`).

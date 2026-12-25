@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Una notita de Navidad para ti</title>
+  <meta name="description" content="Un pequeño regalo de Navidad. Ábrelo cuando tengas un minutito.">
+  <meta name="theme-color" content="#FFF9F0">
+
+  <!-- Vista previa al compartir (WhatsApp, Instagram, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una notita de Navidad para ti">
+  <meta property="og:description" content="Un pequeño regalo de Navidad. Ábrelo cuando tengas un minutito.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/video/poster.jpg" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Fondo: video de Snoopy (nítido en la entrada, borroso detrás de la carta) -->
+  <div class="backdrop" aria-hidden="true">
+    <img class="backdrop__blur" data-img="videoBlur" alt="">
+    <video class="backdrop__video" muted playsinline loop preload="auto" data-video></video>
+    <div class="backdrop__shade"></div>
+  </div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <button class="music" type="button" aria-pressed="false" aria-label="Activar música" hidden>
+    <svg class="music__note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.02.16 1.43.44V5.6l10.14-2.1v12.99a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.02.16 1.43.44V7.12L9 8.66v9.84Z" fill="currentColor"/></svg>
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <main class="app" data-stage="intro">
+
+    <!-- 1 · ENTRADA -->
+    <section class="scene intro is-active" id="intro" aria-labelledby="intro-title">
+      <div class="intro__top">
+        <p class="kicker"><span class="kicker__star">✦</span><span data-text="intro.kicker"></span><span class="kicker__star">✦</span></p>
+        <h1 class="intro__title" id="intro-title" data-text="intro.title"></h1>
+        <p class="intro__subtitle" data-text="intro.subtitle"></p>
+      </div>
+      <div class="intro__actions">
+        <button class="btn btn--primary" type="button" data-action="open-gift">
+          <span data-text="intro.button"></span>
+        </button>
+        <label class="sound-choice" hidden>
+          <input type="checkbox" checked data-sound-choice>
+          <span class="sound-choice__box" aria-hidden="true"></span>
+          <span data-text="intro.withMusic"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 2 · EL SOBRE -->
+    <section class="scene envelope-scene" id="envelope" aria-label="Sobre con una carta" hidden>
+      <img class="envelope-scene__garland" data-img="envelopeGarland" alt="" width="750" height="218">
+      <img class="envelope-scene__sign" data-img="sign" alt="Merry Christmas" width="619" height="260">
+
+      <div class="envelope" data-state="closed">
+        <div class="envelope__back"></div>
+        <div class="envelope__paper" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="envelope__pocket">
+          <div class="envelope__address">
+            <p data-text="envelope.to"></p>
+            <p data-text="envelope.from"></p>
+          </div>
+          <div class="stamp" aria-hidden="true">
+            <div class="stamp__inner"><img data-img="stamp" alt="" width="480" height="685"></div>
+          </div>
+          <div class="postmark" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="pm-circle" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text font-size="12.5" letter-spacing="2.2" fill="currentColor"><textPath href="#pm-circle" data-text="envelope.postmark"></textPath></text>
+              <path d="M60 48l3 8h8l-6.5 5 2.5 8-7-5-7 5 2.5-8-6.5-5h8z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="envelope__flap"><span></span></div>
+        <button class="envelope__seal" type="button" data-action="open-envelope" aria-label="Abrir el sobre">
+          <img data-img="seal" alt="" width="260" height="251">
+        </button>
+      </div>
+
+      <p class="envelope-scene__hint" data-text="envelope.hint"></p>
+    </section>
+
+    <!-- 3 · LA CARTA -->
+    <section class="letter-scene" id="letter" aria-label="Carta" hidden>
+      <article class="letter">
+        <img class="letter__garland" data-img="letterGarland" alt="" width="900" height="444">
+
+        <div class="letter__body">
+          <p class="letter__date" data-text="letter.date"></p>
+          <h2 class="letter__greeting reveal" data-text="letter.greeting"></h2>
+          <div class="letter__paragraphs" data-paragraphs></div>
+
+          <div class="letter__signoff reveal">
+            <div>
+              <p class="letter__closing" data-text="letter.closing"></p>
+              <p class="letter__signature" data-text="letter.signature"></p>
+            </div>
+            <img class="letter__corner" data-img="signature" alt="" width="760" height="786" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 · EL DETALLE FINAL -->
+      <div class="final" id="final">
+        <svg class="lights" viewBox="0 0 360 60" aria-hidden="true">
+          <path class="lights__wire" d="M0 8 Q90 46 180 22 T360 10" fill="none"/>
+        </svg>
+
+        <p class="final__kicker reveal" data-text="final.kicker"></p>
+        <p class="final__message reveal" data-text="final.message"></p>
+
+        <button class="final__art reveal" type="button" data-action="hug" aria-label="Toca a Snoopy">
+          <span class="spot spot--small">
+            <img data-img="final" alt="Snoopy comiendo una galleta navideña con Woodstock sobre su gorro" width="561" height="855" loading="lazy">
+          </span>
+        </button>
+
+        <p class="final__wish reveal" data-text="final.wish"></p>
+
+        <div class="coupon reveal" data-coupon>
+          <button class="coupon__card" type="button" aria-expanded="false" data-action="coupon">
+            <span class="coupon__face coupon__front">
+              <span class="coupon__teaser" data-text="coupon.teaser"></span>
+              <span class="coupon__tap" data-text="coupon.tap"></span>
+            </span>
+            <span class="coupon__face coupon__back" aria-live="polite">
+              <img class="coupon__img" data-img="coupon" alt="" width="440" height="499" loading="lazy">
+              <span class="coupon__text">
+                <span class="coupon__title" data-text="coupon.title"></span>
+                <span class="coupon__body" data-text="coupon.body"></span>
+                <span class="coupon__note" data-text="coupon.note"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <button class="btn btn--ghost reveal" type="button" data-action="reread">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v3.5H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-text="final.reread"></span>
+        </button>
+
+        <p class="signoff-small"><span data-author></span> · navidad 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Activa JavaScript para abrir tu regalito ♡</p></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

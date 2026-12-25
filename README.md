@@ -1,0 +1,81 @@
+# A Little Christmas Note 🎄
+
+Una pequeña sorpresa navideña para mis amigos: un video de Snoopy de entrada, un sobre que se abre, una carta escrita a mano y un detalle sorpresa al final.
+
+Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de build), pensado primero para móvil.
+
+## Enlaces
+
+- Versión principal: `https://<tu-usuario>.github.io/<repo>/`
+- Versión 2, más directa y menos cursi: `https://<tu-usuario>.github.io/<repo>/?v=2`
+
+Ambas usan la misma página; solo cambia el texto.
+
+## Estructura
+
+```
+index.html              estructura de la experiencia
+css/styles.css          estilos
+js/content.js           ← TEXTOS, IMÁGENES Y MÚSICA (lo único que normalmente editas)
+js/main.js              animaciones e interacción
+assets/img/             ilustraciones (WebP con fondo transparente)
+assets/video/           video de fondo, portada y fondo borroso
+assets/audio/musica.mp3 música (cajita musical de "Noche de Paz", dominio público)
+assets/fonts/           tipografías auto-alojadas (Fraunces, Caveat, Nunito Sans · licencia OFL)
+raw/                    imágenes originales, por si hay que volver a procesarlas
+tools/                  scripts para preparar imágenes, video y música
+```
+
+## Cambiar textos
+
+Abre `js/content.js`. Cada versión (`default` y `"2"`) tiene sus textos: entrada, sobre, carta, final y el vale sorpresa. El símbolo ♡ se pinta solo en rojo.
+
+- Para quitar el vale sorpresa: `coupon: { enabled: false, ... }`
+- Para crear otra versión: copia el bloque `"2"`, ponle otro nombre (por ejemplo `"3"`) y ábrela con `?v=3`.
+
+## Cambiar ilustraciones
+
+Opción rápida: reemplaza el archivo en `assets/img/` por otro **con el mismo nombre**.
+
+Opción recomendada, que quita el fondo blanco y optimiza el archivo:
+
+```bash
+pip install pillow numpy
+python3 tools/prepare_images.py raw/mi-imagen.jpg assets/img/mi-imagen.webp 600
+```
+
+Después cambia la ruta en `js/content.js` → `images`.
+
+## Cambiar el video
+
+```bash
+bash tools/prepare_video.sh mi-video.mp4 16   # 16 = segundos a conservar (opcional)
+```
+
+Le quita el audio, lo comprime y genera `poster.jpg` y `blur.jpg`. Necesita `ffmpeg`.
+
+## Música
+
+- Suena **solo** si la persona toca "abrir" con la casilla "con música" marcada, o si toca el botón ♪. Nunca arranca sola.
+- Para usar otra canción, reemplaza `assets/audio/musica.mp3`. Ojo: si subes una canción con derechos de autor a un repositorio público, GitHub la puede retirar.
+- Para que la casilla aparezca desmarcada, pon `startOnOpen: false` en `js/content.js`.
+- Para volver a generar la cajita musical: `python3 tools/make_music.py`.
+
+## Ver en local
+
+```bash
+python3 -m http.server 8000
+# abre http://localhost:8000
+```
+
+## Publicar (GitHub Pages)
+
+1. Sube los cambios a la rama `main`.
+2. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+3. En 1–2 minutos queda en `https://<tu-usuario>.github.io/<repo>/`.
+
+Cada cambio que subas a `main` se publica solo.
+
+## Créditos
+
+Ilustraciones y video de Snoopy y Woodstock: Peanuts © Peanuts Worldwide LLC. Este es un regalo personal, sin fines comerciales.

@@ -57,6 +57,7 @@ window.NOTE = {
      startOnOpen: false → la casilla aparece desmarcada. */
   music: {
     src: "assets/audio/last-christmas.mp3",   // otra opción: "assets/audio/noche-de-paz.mp3"
+    srcAac: "assets/audio/last-christmas.m4a", // versión liviana (si cambias src, cambia o borra esta línea)
     volume: 0.5,
     startOnOpen: true,
     chime: "assets/audio/magia.mp3"   // campanita al abrir la sorpresa final

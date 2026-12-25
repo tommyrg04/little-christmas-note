@@ -3,7 +3,7 @@
 
   const NOTE = window.NOTE;
   const params = new URLSearchParams(location.search);
-  const variantKey = params.get("v");
+  const variantKey = params.get("v") || document.documentElement.dataset.variant;
   const content = NOTE.variants[variantKey] || NOTE.variants.default;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -46,10 +46,19 @@
     imagesLoaded = true;
     $$("[data-img]").forEach((img) => {
       const src = images[img.dataset.img];
-      if (src && !img.getAttribute("src")) { img.decoding = "async"; img.src = src; }
+      if (src && !img.getAttribute("src")) showWhenLoaded(img, src);
     });
   }
-  $$('[data-img="videoBlur"]').forEach((img) => (img.src = images.videoBlur));
+  // Cada ilustración aparece con un fundido suave cuando termina de cargar
+  function showWhenLoaded(img, src) {
+    img.decoding = "async";
+    const done = () => img.classList.add("is-loaded");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+    img.src = src;
+    if (img.complete) done();
+  }
+  $$('[data-img="videoBlur"]').forEach((img) => showWhenLoaded(img, images.videoBlur));
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
   if (document.readyState === "complete") idle(loadImages);
   else window.addEventListener("load", () => idle(loadImages), { once: true });
@@ -128,7 +137,9 @@
 
   function getAudio() {
     if (!audio) {
-      audio = new Audio(NOTE.music.src);
+      // AAC (más liviano) si el navegador lo soporta; si no, MP3
+      const aac = NOTE.music.srcAac && document.createElement("audio").canPlayType('audio/mp4; codecs="mp4a.40.29"');
+      audio = new Audio(aac ? NOTE.music.srcAac : NOTE.music.src);
       audio.loop = true;
       audio.preload = "auto";
     }
@@ -467,7 +478,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1; // los copos no necesitan resolución retina: 4 veces menos trabajo
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.round(w * dpr);

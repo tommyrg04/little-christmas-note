@@ -97,7 +97,7 @@ def main():
                         min(r + pad, img.width), min(b + pad, img.height)))
     if img.width > max_w:
         img = img.resize((max_w, round(img.height * max_w / img.width)), Image.LANCZOS)
-    img.save(dst, "WEBP", quality=84, method=6)
+    img.save(dst, "WEBP", quality=int(__import__("os").environ.get("Q", 80)), method=6)
     print(f"{dst}: {img.size[0]}x{img.size[1]}")
 
 

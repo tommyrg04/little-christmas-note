@@ -39,7 +39,7 @@ Abre `js/content.js`. Cada versión (`default` y `"2"`) tiene sus textos: entrad
 
 Opción rápida: reemplaza el archivo en `assets/img/` por otro **con el mismo nombre**.
 
-Opción recomendada, que quita el fondo blanco y optimiza el archivo:
+Opción recomendada, que quita el fondo blanco y optimiza el archivo (los tamaños de cada imagen están en `tools/build_images.sh`):
 
 ```bash
 pip install pillow numpy
@@ -84,13 +84,15 @@ git push origin main main:gh-pages
 
 En 1–2 minutos se actualiza en https://tommyrg04.github.io/little-christmas-note/
 
-**Importante:** cada vez que cambies textos o estilos, sube el número `?b=...` de las tres líneas de `css/styles.css`, `js/content.js` y `js/main.js` en `index.html` (por ejemplo de `20261225b` a `20261225c`). Si no, los teléfonos que ya abrieron la página pueden seguir viendo la versión vieja durante unos minutos.
+**Importante:** si editas `index.html`, corre `python3 tools/build_pages.py` para regenerar la página de la familia. Y cada vez que cambies textos o estilos, sube el número `?b=...` de las tres líneas de `css/styles.css`, `js/content.js` y `js/main.js` en `index.html` (por ejemplo de `20261225b` a `20261225c`). Si no, los teléfonos que ya abrieron la página pueden seguir viendo la versión vieja durante unos minutos.
 
 (Si prefieres publicar desde `main`: Settings → Pages → Branch: `main` / `(root)` → Save, y desde ahí basta con `git push`.)
 
 ## Rendimiento y compatibilidad
 
 - La primera pantalla solo necesita ~250 KB más el video (≈550 KB, que se va cargando mientras se ve).
+- Las ilustraciones tienen el tamaño justo para pantallas retina y aparecen con un fundido al cargar.
+- La canción pesa 1 MB (AAC) con respaldo MP3 para navegadores que no lo soporten.
 - Las ilustraciones del resto se descargan en segundo plano; la música, solo si se activa.
 - Tipografías recortadas a los caracteres del español.
 - Funciona en iPhone (iOS 14+), Android (Chrome, Samsung Internet), navegadores de WhatsApp e Instagram y computadora. Respeta "reducir movimiento".
